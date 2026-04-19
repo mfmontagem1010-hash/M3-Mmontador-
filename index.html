@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MontaTech - Orçamentos e Agendamentos</title>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --secondary: #1e293b;
+            --accent: #f59e0b;
+            --light: #f8fafc;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f1f5f9;
+            color: var(--secondary);
+        }
+
+        header {
+            background-color: var(--primary);
+            color: white;
+            padding: 1.5rem;
+            text-align: center;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .container {
+            max-width: 600px;
+            margin: 20px auto;
+            padding: 20px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        }
+
+        h2 { border-left: 4px solid var(--accent); padding-left: 10px; margin-top: 25px; }
+
+        .form-group { margin-bottom: 15px; }
+
+        label { display: block; margin-bottom: 5px; font-weight: bold; font-size: 0.9rem; }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            box-sizing: border-box;
+            font-size: 1rem;
+        }
+
+        .grid-address {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 10px;
+        }
+
+        button {
+            width: 100%;
+            background-color: #22c55e;
+            color: white;
+            padding: 15px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.3s;
+            margin-top: 10px;
+        }
+
+        button:hover { background-color: #16a34a; }
+
+        /* Área de Contato Responsiva */
+        .contact-box {
+            background-color: var(--secondary);
+            color: white;
+            padding: 20px;
+            border-radius: 12px;
+            text-align: center;
+            margin-top: 30px;
+        }
+
+        .btn-whatsapp {
+            display: inline-flex;
+            align-items: center;
+            background-color: #25d366;
+            color: white;
+            text-decoration: none;
+            padding: 12px 25px;
+            border-radius: 50px;
+            font-weight: bold;
+            margin-top: 10px;
+            transition: transform 0.2s;
+        }
+
+        .btn-whatsapp:active { transform: scale(0.95); }
+
+        @media (max-width: 480px) {
+            .container { margin: 10px; padding: 15px; }
+            .grid-address { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>MontaTech</h1>
+    <p>Solicite seu orçamento em segundos</p>
+</header>
+
+<div class="container">
+    <form id="agendamentoForm">
+        <h2>1. O que vamos montar?</h2>
+        <div class="form-group">
+            <label>Tipo de Móvel</label>
+            <select required>
+                <option value="">Selecione...</option>
+                <option value="Guarda-roupa">Guarda-roupa</option>
+                <option value="Cama">Cama / Beliche</option>
+                <option value="Cozinha">Armário de Cozinha</option>
+                <option value="Escritório">Mesa / Escrivaninha</option>
+                <option value="Outros">Outros</option>
+            </select>
+        </div>
+        <div class="form-group">
+            <label>Descrição breve</label>
+            <textarea rows="2" placeholder="Ex: Guarda-roupa 6 portas novo na caixa"></textarea>
+        </div>
+
+        <h2>2. Localização</h2>
+        <div class="form-group">
+            <label>Rua e Número</label>
+            <input type="text" placeholder="Ex: Rua das Flores, 123" required>
+        </div>
+        
+        <div class="grid-address">
+            <div class="form-group">
+                <label>Bairro</label>
+                <input type="text" placeholder="Seu bairro" required>
+            </div>
+            <div class="form-group">
+                <label>Cidade</label>
+                <input type="text" placeholder="Sua cidade" required>
+            </div>
+        </div>
+
+        <h2>3. Data Preferencial</h2>
+        <div class="form-group">
+            <input type="date" required>
+        </div>
+
+        <button type="submit">Enviar Pedido via WhatsApp</button>
+    </form>
+
+    <div class="contact-box">
+        <h3>Dúvidas Rápidas?</h3>
+        <p>Fale direto com o montador:</p>
+        <a href="https://wa.me/5522999298994" class="btn-whatsapp">
+            📱 (22) 99929-8994
+        </a>
+    </div>
+</div>
+
+<script>
+    document.getElementById('agendamentoForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        alert('Dados validados! Redirecionando para o WhatsApp...');
+        // Aqui você pode adicionar a lógica para enviar os campos via link do WhatsApp
+    });
+</script>
+
+</body>
+</html>
